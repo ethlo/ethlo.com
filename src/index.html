@@ -76,10 +76,13 @@
         .featured { gap: 24px; }
         .card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--surface); border: 1px solid var(--line); }
         .card:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-        .card:nth-child(even) .shot { order: -1; border-left: 0; border-right: 1px solid var(--line); }
+        .card:nth-child(even) .shot { order: -1; }
         .card-text { gap: 18px; padding: clamp(24px, 3vw, 40px); }
-        .shot { display: block; overflow: hidden; border-left: 1px solid var(--line); background: var(--ink); }
-        .shot img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+        /* the screenshot sits as a framed window on a lighter mat, never cropped */
+        .shot { display: flex; align-items: center; padding: clamp(20px, 3vw, 40px); background: linear-gradient(145deg, #3A3E46, #25282E); }
+        .shot img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 18px 40px rgba(0, 0, 0, .5); transition: transform .2s ease; }
+        .shot:hover img { transform: translateY(-3px); }
+        @media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .shot:hover img { transform: none; } }
         .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
         .card h3 { font-size: clamp(44px, 4.5vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -.05em; }
         .tagline { font-size: 22px; line-height: 1.3; font-weight: 600; }
@@ -92,7 +95,7 @@
         .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
         @media (max-width: 900px) {
             .card, .card:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
-            .shot, .card:nth-child(even) .shot { order: -1; border: 0; border-bottom: 1px solid var(--line); }
+            .shot { order: -1; }
         }
         .libs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 20px; }
         .lib { border: 1px solid var(--line); padding: 26px; gap: 10px; }

@@ -34,6 +34,7 @@
         "stack": "Rust · Docker · Apache 2.0",
         "url": "https://r7.ethlo.com",
         "image": "img/projects/r7.webp",
+        "imageSize": [1600, 1523],
         "imageAlt": "The r7 dashboard: request rate, errors, memory use and a traffic graph"
       },
       "clearsky": {

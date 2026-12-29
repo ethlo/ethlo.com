@@ -189,7 +189,7 @@ function renderFeatured(r, f) {
                         ${f.url ? `<a class="link-under" href="${esc(r.html_url)}">Source ${ARROW}</a>` : ''}
                     </div>
                 </div>
-                ${f.image ? `<a class="shot" href="${esc(url)}" aria-label="${esc(title)} website"><img src="${esc(f.image)}" alt="${esc(f.imageAlt ?? '')}" loading="lazy" width="1600" height="1000"></a>` : ''}
+                ${f.image ? `<a class="shot" href="${esc(url)}" aria-label="${esc(title)} website"><img src="${esc(f.image)}" alt="${esc(f.imageAlt ?? '')}" loading="lazy" width="${esc(f.imageSize?.[0] ?? 1600)}" height="${esc(f.imageSize?.[1] ?? 1000)}"></a>` : ''}
             </article>`;
 }
 
