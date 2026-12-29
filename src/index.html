@@ -66,9 +66,8 @@
         .btn-primary { background: var(--accent); color: var(--ink); }
         .btn-primary:hover { color: var(--ink); background: #FF7A4A; }
         .btn-ghost { border: 2px solid var(--text); }
-        /* the name, explained, at the very bottom */
-        .ifconfig-wrap { padding-bottom: 48px; }
-        .ifconfig { max-width: 400px; overflow-wrap: anywhere; font-family: var(--mono); font-size: 15px; line-height: 1.7; color: var(--muted); background: var(--surface); border: 1px solid var(--line); padding: 24px; }
+        /* the name, explained, next to the About text */
+        .ifconfig { margin-top: 28px; max-width: 400px; overflow-wrap: anywhere; font-family: var(--mono); font-size: 15px; line-height: 1.7; color: var(--muted); background: var(--surface); border: 1px solid var(--line); padding: 24px; }
         .ifconfig b { color: var(--text); font-weight: 500; }
 
         .strip p { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: 18px; padding-bottom: 18px; font-family: var(--mono); font-size: 15px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
@@ -234,7 +233,15 @@
     <section class="wrap section" id="about">
         <p class="label" style="margin-bottom: 24px">About</p>
         <div class="about">
-            <h2 class="lead">Morten Haraldsen</h2>
+            <div class="about-name">
+                <h2 class="lead">Morten Haraldsen</h2>
+                <div class="ifconfig" aria-hidden="true">
+                    $ ifconfig<br>
+                    <b>eth</b>0: &lt;UP,RUNNING&gt;<br>
+                    <b>lo</b>: &lt;UP,LOOPBACK&gt;<br><br>
+                    <span class="accent">→ eth + lo = ethlo</span>
+                </div>
+            </div>
             <div>
                 <p>I'm a software developer, and I've been at the same company for 17 years. I work there as lead architect, on everything from mapping business processes to optimising data and low-level code.</p>
                 <p>Away from the keyboard: cameras, the workshop, and the occasional sensor wired into the house.</p>
@@ -256,14 +263,6 @@
             <a href="https://clearsky.ethlo.com">Clearsky</a>
         </nav>
         <span>Copyright ethlo 2004–{{year}} · Made with love, coffee and pure stubbornness.</span>
-    </div>
-    <div class="wrap ifconfig-wrap">
-        <div class="ifconfig" aria-hidden="true">
-            $ ifconfig<br>
-            <b>eth</b>0: &lt;UP,RUNNING&gt;<br>
-            <b>lo</b>: &lt;UP,LOOPBACK&gt;<br><br>
-            <span class="accent">→ eth + lo = ethlo</span>
-        </div>
     </div>
 </footer>
 
