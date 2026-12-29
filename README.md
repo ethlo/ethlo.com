@@ -22,10 +22,10 @@ Edit `site.config.json`:
 - `github.excludeForks`, `github.excludeArchived`: hide forks and archived repos.
 - `github.includeTopic`: set to a topic name (for example `"showcase"`) to show only repos tagged with it.
 - `github.order`: repo names to show first, in this order.
-- `github.featured`: repos shown as large cards, keyed by name. Each entry can set `title`, `label`, `badge`, `tagline`, `summary`, `stack` and `url` (a project site); anything left out falls back to the GitHub data.
+- `github.featured`: repos shown as large cards, keyed by name. Each entry can set `title`, `label`, `badge`, `tagline`, `summary`, `points` (a short list), `try` and `tryNote` (a command to try it), `stack`, `url` (a project site), `image` (a 16:10 screenshot in `static/img/projects/`) and `imageAlt`; anything left out falls back to the GitHub data.
 - `youtube.maxVideos`: how many of the latest videos to show (`0` shows all). `youtube.excludeIds`: video ids to hide.
 
-Repos in `order` come first; the rest are sorted by stars, then forks, then last push. The Notes section is written directly in `src/index.html`.
+Repos in `order` come first; the rest are sorted by stars, then forks, then last push. The rest of the text is written directly in `src/index.html`.
 
 ## Local build
 

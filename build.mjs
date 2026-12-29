@@ -173,17 +173,23 @@ const stars = (r) => (r.stargazers_count > 0 ? ` · ★ ${r.stargazers_count}` :
 // Featured repos get a big card; text comes from config.github.featured, numbers from GitHub.
 function renderFeatured(r, f) {
   const url = f.url ?? r.html_url;
+  const title = f.title ?? r.name;
   return `
-            <article class="stack card">
-                <div class="card-top"><span>${esc(f.label ?? r.language ?? '')}</span><span class="accent">${esc(f.badge ?? '')}</span></div>
-                <h3>${esc(f.title ?? r.name)}</h3>
-                <p class="tagline">${esc(f.tagline ?? r.description)}</p>
-                ${f.summary ? `<p class="summary">${esc(f.summary)}</p>` : ''}
-                <p class="meta">${esc(f.stack ?? r.language ?? '')}${stars(r)}</p>
-                <div style="display:flex; flex-wrap:wrap; gap:8px 24px">
-                    <a class="link-under" href="${esc(url)}">${esc(url.replace(/^https?:\/\//, ''))} ${ARROW}</a>
-                    ${f.url ? `<a class="link-under" href="${esc(r.html_url)}">Source ${ARROW}</a>` : ''}
+            <article class="card">
+                <div class="stack card-text">
+                    <div class="card-top"><span>${esc(f.label ?? r.language ?? '')}</span><span class="accent">${esc(f.badge ?? '')}</span></div>
+                    <h3>${esc(title)}</h3>
+                    <p class="tagline">${esc(f.tagline ?? r.description)}</p>
+                    ${f.summary ? `<p class="summary">${esc(f.summary)}</p>` : ''}
+                    ${f.points?.length ? `<ul class="points">${f.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+                    ${f.try ? `<p class="try">${esc(f.tryNote ?? 'Try it:')} <code>${esc(f.try)}</code></p>` : ''}
+                    <p class="meta">${esc(f.stack ?? r.language ?? '')}${stars(r)}</p>
+                    <div class="links">
+                        <a class="link-under" href="${esc(url)}">${esc(url.replace(/^https?:\/\//, ''))} ${ARROW}</a>
+                        ${f.url ? `<a class="link-under" href="${esc(r.html_url)}">Source ${ARROW}</a>` : ''}
+                    </div>
                 </div>
+                ${f.image ? `<a class="shot" href="${esc(url)}" aria-label="${esc(title)} website"><img src="${esc(f.image)}" alt="${esc(f.imageAlt ?? '')}" loading="lazy" width="1600" height="1000"></a>` : ''}
             </article>`;
 }
 

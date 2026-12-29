@@ -22,21 +22,37 @@
     ],
     "featured": {
       "r7": {
-        "label": "Gateway",
-        "badge": "Source-available · pre-release",
-        "tagline": "The gateway that remembers every request.",
-        "summary": "Routes traffic to your services and records every exchange — metadata, headers or full bodies — to memory-mapped files on local disk, with secrets stored only as fingerprints. Configuration is checked before it serves a single request.",
-        "stack": "Java · Helidon Níma · WARC · JSON lines",
-        "url": "https://r7.ethlo.com"
+        "label": "HTTP gateway",
+        "badge": "Open source · beta",
+        "tagline": "A gateway that keeps a record of every request.",
+        "summary": "r7 sits in front of your services, routes traffic to them, and records what was sent and answered. It helps when someone asks what a client actually sent.",
+        "points": [
+          "Choose per route how much to record: metadata, headers or full bodies.",
+          "Records go to local disk first, then out as JSON lines or WARC for the tools you already use.",
+          "The configuration is checked before it is used, and a bad edit leaves the running routes in place."
+        ],
+        "stack": "Rust · Docker · Apache 2.0",
+        "url": "https://r7.ethlo.com",
+        "image": "img/projects/r7.webp",
+        "imageAlt": "The r7 dashboard: request rate, errors, memory use and a traffic graph"
       },
       "clearsky": {
         "title": "Clearsky",
         "label": "Developer tool",
         "badge": "Open source",
-        "tagline": "One local page for what needs you at work.",
-        "summary": "Reviews, PRs, Jira tickets, mentions, today's meetings and a stand-up summary — with a sandboxed Copilot chat beside it. Runs on your own machine with your own logins, and keeps nothing anywhere else.",
-        "stack": "Node · GitHub CLI · Atlassian CLI · Plugins",
-        "url": "https://clearsky.ethlo.com"
+        "tagline": "What needs you at work, on one screen.",
+        "summary": "A local page that gathers reviews, your PRs, tickets, mentions and meetings into one list, sorted by whose move it is.",
+        "points": [
+          "Runs on your own machine, with the logins you already have.",
+          "Start Copilot or Claude Code on a PR or ticket. It works in a sandbox and asks before anything leaves your machine.",
+          "Works with GitHub and Jira, with plugins for Slack, Confluence and Grafana."
+        ],
+        "stack": "Node · MIT",
+        "try": "npx github:ethlo/clearsky try",
+        "tryNote": "Try it with made-up data, no logins needed:",
+        "url": "https://clearsky.ethlo.com",
+        "image": "img/projects/clearsky.webp",
+        "imageAlt": "The Clearsky work list with demo data: reviews, pull requests, mentions and tickets"
       }
     }
   },
